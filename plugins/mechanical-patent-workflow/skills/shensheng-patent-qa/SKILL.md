@@ -2,7 +2,7 @@
 name: shensheng-patent-qa
 description: 申晟专利独立质检。交底书、发明或实用新型申请稿成稿及改稿后默认执行，也用于单独核稿、质检或复核返稿。使用 patent-draft-review 检查技术逻辑、公开充分性风险、清楚支持与形式一致性，并逐图逐根核对附图标记落点和已确认引线样式，输出问题及整改复核记录。
 metadata:
-  version: "1.2.7"
+  version: "1.2.9"
   implementation: "independent-public-compatible"
 ---
 
@@ -36,6 +36,8 @@ metadata:
 机械稿另将**特征引入与归属**单独验收：按[共同细则](../patent-disclosure-skill/skills/patent-application/references/claim-scope-and-names.md#新特征先交代归属和设置关系)，沿首次引入句、已引入母件或真实引用链、所属/位置/连接及后续展开核实际文字，并在现有审核记录定位原句及整改。名称或编号出现过、图例已列、平行从权已介绍及机检通过，均不能替代此项；同句清楚引入可接受，不要求把全部实施例组成上提独权。
 
 配对支路、部分量词、方向回指、外部配合对象及删除标记联动按[共同细则](../patent-disclosure-skill/skills/patent-application/references/claim-scope-and-names.md#配对关系量词与配合对象)逐处核原文和依据。不能以句子更短认定范围未变，也不能只撤某幅图的数字便关闭全套同步问题。
+
+替代构造分列从权、撤项、标号改指或附图换图时，按[替代从权和标记换义的修订复核](../patent-disclosure-skill/skills/patent-application/references/claim-scope-and-names.md#替代从权和标记换义的修订复核)核引用层次、装配依据及实际交付副本。
 
 上游审稿的保守、平衡或收窄备选服务于实际范围决策，不要求机械凑档；用户已明确上位方向时，不以备选模板把非必要细节重新塞回。保留原始记载、申请阶段与风险边界，确有不能自行决定的实质取舍再说明。上位后同时核主方案、摘要、术语表及结尾，防止旧实例表述反向限定主权。
 
