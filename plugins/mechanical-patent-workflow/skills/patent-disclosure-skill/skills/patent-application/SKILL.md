@@ -45,4 +45,6 @@ metadata:
 
 ## 产出物
 
-`outputs/patent-application/{案件标识}_{时间戳}/`：四件套（Markdown + Word + 黑白图）+ 旁路 `问题清单.md`（外观另有 `视图检查清单.md`）。对话末块标题 **交付后请确认**。
+完成五书正式定稿后，按[五书定稿与归档](references/final-filing-folder.md)在案件主文件夹保存同版 Word 与 PDF，并归档过程资料。
+
+起草、迭代和过程材料目录为 `outputs/patent-application/{案件标识}_{时间戳}/`，包括四件套（Markdown + Word + 黑白图）+ 旁路 `问题清单.md`（外观另有 `视图检查清单.md`）。对话末块标题 **交付后请确认**。

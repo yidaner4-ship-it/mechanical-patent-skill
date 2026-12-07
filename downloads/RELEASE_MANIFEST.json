@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "plugin": "mechanical-patent-workflow",
-  "version": "1.0.8",
+  "version": "1.0.11",
   "canonical_skills": "plugins/mechanical-patent-workflow/skills",
   "current_archives": {
     "plugin": "mechanical-patent-workflow-latest.zip",
     "offline": "mechanical-patent-toolkit-latest.zip",
-    "versioned_plugin": "mechanical-patent-workflow-1.0.8.zip"
+    "versioned_plugin": "mechanical-patent-workflow-1.0.11.zip"
   },
   "current_compatibility_archives": {
-    "mechanical-patent-drafting": "mechanical-patent-drafting-0.2.5.zip",
+    "mechanical-patent-drafting": "mechanical-patent-drafting-0.2.6.zip",
     "shensheng-patent-qa": "shensheng-patent-qa-1.2.9.zip"
   },
   "archives": [
@@ -39,14 +39,19 @@
       "bytes": 44923
     },
     {
+      "name": "mechanical-patent-drafting-0.2.6.zip",
+      "sha256": "2f64ea9d317432497b2320605f57a760dfc3a8993b57fe04990f10efba5efc46",
+      "bytes": 45829
+    },
+    {
       "name": "mechanical-patent-toolkit-20261123.zip",
       "sha256": "0fbeeeeab5d8868c06f1c37fcd46e6a843aba4ac20c893a700ec2d542776ff87",
       "bytes": 6304450
     },
     {
       "name": "mechanical-patent-toolkit-latest.zip",
-      "sha256": "9f6c6fb87c38d2c6bc544ca2dd75bce03fe19403da7acd5c5e83a20bd2b831d7",
-      "bytes": 6317926
+      "sha256": "39e879dba9b2c75355a2e7d9f7f8d4959c4513e0f7ae32fb4fc0616d2fd35a10",
+      "bytes": 6319035
     },
     {
       "name": "mechanical-patent-workflow-1.0.0.zip",
@@ -57,6 +62,11 @@
       "name": "mechanical-patent-workflow-1.0.1.zip",
       "sha256": "375b67ad0a97b2f42d94f535cf881155487cb08477f103a9587fe3fa17d47b07",
       "bytes": 6256672
+    },
+    {
+      "name": "mechanical-patent-workflow-1.0.11.zip",
+      "sha256": "e8dd79797e2b7c79341dcb245e6d0045f51d86a215e174b8790bd5a8bb6b7406",
+      "bytes": 6311576
     },
     {
       "name": "mechanical-patent-workflow-1.0.2.zip",
@@ -95,8 +105,8 @@
     },
     {
       "name": "mechanical-patent-workflow-latest.zip",
-      "sha256": "476266aa589dd8343c2df68103436b1779f5aed2549f678b3ca279d25f07d55c",
-      "bytes": 6310550
+      "sha256": "e8dd79797e2b7c79341dcb245e6d0045f51d86a215e174b8790bd5a8bb6b7406",
+      "bytes": 6311576
     },
     {
       "name": "shensheng-patent-qa-1.2.4.zip",
@@ -127,9 +137,9 @@
   "plugin_files": [
     {
       "path": ".codex-plugin/plugin.json",
-      "sha256": "210303174e01e7363fb3e36f8f21cdb4deeace5a129dd1cc0ca52f9b742d5ebd",
+      "sha256": "5ca7272bdc7a4cf496c761e6d983287a02f815093dc7b4c9ff57f2f75e3d9b5a",
       "mode": "0644",
-      "bytes": 1176
+      "bytes": 1177
     },
     {
       "path": "LICENSE",
@@ -151,9 +161,9 @@
     },
     {
       "path": "plugin.json",
-      "sha256": "177f940d560bfcdeb923fc57ca4674b2c4383b6a9b9b6bb02d94687b8ec8d736",
+      "sha256": "777569797c86c7bf931d961b2b23b79750dafb16eb0afea0d195605598cc8f2d",
       "mode": "0644",
-      "bytes": 1595
+      "bytes": 1596
     },
     {
       "path": "skills/documents/LICENSE",
@@ -271,9 +281,9 @@
     },
     {
       "path": "skills/mechanical-patent-drawings/references/drafting-and-review.md",
-      "sha256": "6957e5538a2557acfbce586d10bf2e443e1050f5f47b271b5583d19029403772",
+      "sha256": "bd18c327d38d3401308d4d4f17bb2126205b340a9f88e45b69868cd1317675fc",
       "mode": "0644",
-      "bytes": 21698
+      "bytes": 21870
     },
     {
       "path": "skills/mechanical-patent-drawings/references/layout-preflight.md",
@@ -361,9 +371,9 @@
     },
     {
       "path": "skills/patent-disclosure-skill/skills/patent-application/SKILL.md",
-      "sha256": "248168c11479e372a9c917c960fa8a83bd0549c74d4148002f27d14b04b7e1e6",
+      "sha256": "cd7aed0d89bb25677de6bc8592d8a7a8d8e54d36f43f79dfcf65d19d5428c70c",
       "mode": "0644",
-      "bytes": 5059
+      "bytes": 5271
     },
     {
       "path": "skills/patent-disclosure-skill/skills/patent-application/prompts/claim_strategy.md",
@@ -472,6 +482,12 @@
       "sha256": "8ff43a3344732b9abf822e77097607c15e4a4ce3a6ab06afa3b6dc57fdfa5a73",
       "mode": "0644",
       "bytes": 1941
+    },
+    {
+      "path": "skills/patent-disclosure-skill/skills/patent-application/references/final-filing-folder.md",
+      "sha256": "a20bc4efa7e59814b6c0cd8c84ba0aa42c1f817e1b9a96a03ca0110bc0f19d84",
+      "mode": "0644",
+      "bytes": 995
     },
     {
       "path": "skills/patent-disclosure-skill/skills/patent-application/references/promo_terms.yaml",
@@ -3638,7 +3654,7 @@
   ],
   "validation": {
     "plugin": "mechanical-patent-workflow",
-    "version": "1.0.8",
+    "version": "1.0.11",
     "canonical_skills": "plugins/mechanical-patent-workflow/skills",
     "root_skills": [
       "documents",
@@ -3654,8 +3670,8 @@
       "spreadsheets"
     ],
     "skill_entrypoints": 20,
-    "file_count": 585,
-    "checked_local_references": 189,
+    "file_count": 586,
+    "checked_local_references": 190,
     "approved_style": {
       "json": "skills/mechanical-patent-drawings/references/approved-leader-style.json",
       "json_sha256": "bf9d9bb967977c3aeba20e56f00d36f2f2655d234d06db8936df1a71edf74e51",
@@ -3691,11 +3707,11 @@
     "compatibility_plugins": [
       {
         "name": "mechanical-patent-drafting",
-        "version": "0.2.5",
+        "version": "0.2.6",
         "qa_version": "1.2.9",
-        "archive": "mechanical-patent-drafting-0.2.5.zip",
-        "file_count": 14,
-        "checked_local_references": 19,
+        "archive": "mechanical-patent-drafting-0.2.6.zip",
+        "file_count": 15,
+        "checked_local_references": 20,
         "claim_policy_sha256": "4c88960e833113c3af4d28ebf083ac493b79b9a69f10b4518ad33ef7c112f40e",
         "scanner_sha256": "6b38f2959104d42d2f4f7df621b6407db5987e5850adb1eda01255da11459715"
       },
