@@ -178,6 +178,48 @@ def forbidden_suffix_label(text, position):
     return found, style, end
 
 
+# A sentence can refer back to a component without repeating a single dictionary
+# term. Scan visible text independently of both the term list and numeral policy.
+COMPONENT_REFERENCE = re.compile(
+    r'前?[两二三四五六七八九十]者|前者|后者|各自|彼此|双方|自身|本身|'
+    r'上述|前述|据此|在此基础上|(?<![因如])此(?!外(?!侧))(?:处|端|侧|时|种|外侧|内侧|[零部]件|结构|位置|孔|槽)?|'
+    r'这(?:些|个|种|一|两)?|(?<!其)它们?|'
+    r'(?<!应)该(?!当)(?:处|端|侧|孔|槽|件|部件|结构|位置)?|'
+    r'(?<!尤)其(?!\s*特\s*征\s*在\s*于|他|它|余|次)(?:中|间|上|下|内|外|两端|一端|另一端|边缘)?'
+)
+
+
+def component_reference_candidates(paragraphs, config):
+    """Keep review decisions separate from exceptions to naming and numbering."""
+    decisions = {}
+    for item in config.get('component_reference_exceptions', []):
+        key = (item['paragraph'], item['start'], item['text'])
+        if key in decisions:
+            raise ValueError(f'Duplicate component reference exception: {key}')
+        reason = item['reason'].strip()
+        if not reason:
+            raise ValueError('Each component reference exception needs a reason')
+        decisions[key] = reason
+
+    candidates = []
+    for paragraph in paragraphs:
+        number, text = paragraph['paragraph'], paragraph['text']
+        section = region_for(number, config)['name']
+        for match in COMPONENT_REFERENCE.finditer(text):
+            start, end = match.span()
+            reason = decisions.pop((number, start, match[0]), '')
+            candidates.append({
+                'paragraph': number, 'source_paragraph': paragraph['source_paragraph'],
+                'section': section, 'start': start, 'end': end, 'text': match[0],
+                'context': text[max(0, start-22):end+22],
+                'status': 'accepted_exception' if reason else 'needs_review',
+                'exception_reason': reason,
+            })
+    if decisions:
+        raise ValueError(f'Stale component reference exceptions need re-review: {list(decisions)}')
+    return candidates
+
+
 def inspect(docx, config, view='accepted'):
     paragraphs, boundary_review = extract_paragraphs(docx, view)
     terms = load_components(config)
@@ -253,6 +295,7 @@ def inspect(docx, config, view='accepted'):
         raise ValueError(f'Stale occurrence exceptions need re-review: {sorted(unused)}')
     naming_candidates = parenthetical_name_candidates(paragraphs, terms, pattern, config)
     unresolved_candidates = [c for c in naming_candidates if c['status'] == 'needs_review']
+    references = component_reference_candidates(paragraphs, config)
     error_types = {'missing_label', 'wrong_label', 'unknown_label', 'label_style',
                    'unexpected_label', 'noncanonical_name'}
     issues = [row for row in rows if row['status'] in error_types]
@@ -265,6 +308,7 @@ def inspect(docx, config, view='accepted'):
         'require_canonical_names': strict_names,
         'noncanonical_name_issues': sum(row['status'] == 'noncanonical_name' for row in rows),
         'parenthetical_naming_reviews': len(unresolved_candidates),
+        'component_reference_reviews': sum(r['status'] == 'needs_review' for r in references),
         'unmatched_configured_terms': sorted(set(terms)-{row['name'] for row in rows}),
     }
     return {
@@ -273,8 +317,10 @@ def inspect(docx, config, view='accepted'):
         'view': view, 'summary': summary, 'paragraphs': paragraphs,
         'occurrences': rows, 'issues': issues, 'boundary_review': boundary_review,
         'parenthetical_name_candidates': naming_candidates,
+        'component_reference_candidates': references,
         'limitations': [
-            'Matches only the configured names and aliases. Manual review must add shorthand, grouped names, unnamed features, and components absent from the dictionary.',
+            'Component reference candidates are lexical hints. Review the referent in context, including unlisted shorthand and missing subjects.',
+            'Name matching uses only the configured names and aliases. Manual review must add shorthand, grouped names, unnamed features, and components absent from the dictionary.',
             'Suffix checks do not establish that the referenced feature is present in the drawing or that its leader points to the intended entity.',
             'Paragraph numbers refer to the selected view and are not rendered page numbers.',
             'Final naming checks recognize only configured terms and naming-like parentheses. Unknown synonyms, short forms, quotations and structural type descriptions still require contextual human review.',
@@ -302,9 +348,16 @@ def main():
         writer = csv.DictWriter(stream,fieldnames=columns)
         writer.writeheader()
         writer.writerows(result['occurrences'])
+    with arguments.output.with_suffix('.references.csv').open('w', encoding='utf-8-sig', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=['paragraph', 'source_paragraph', 'section',
+                                                   'start', 'end', 'text', 'context', 'status',
+                                                   'exception_reason'])
+        writer.writeheader()
+        writer.writerows(result['component_reference_candidates'])
     print(json.dumps(result['summary'],ensure_ascii=False))
     if arguments.fail_on_issues and (result['issues'] or result['boundary_review'] or
-                                   result['summary']['parenthetical_naming_reviews']):
+                                   result['summary']['parenthetical_naming_reviews'] or
+                                   result['summary']['component_reference_reviews']):
         raise SystemExit(1)
 
 

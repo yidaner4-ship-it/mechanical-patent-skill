@@ -15,6 +15,8 @@ python skills/patent-application/tools/check_numeral_register.py \
 
 机械产品加 `--schema`与 `--figure-plan`，不按发明／实用新型区分。无结构schema的方法／软件案不传结构参数。点名场景图按实际用途登记。
 
+在实际 Word 上按[部件名称与标号逐处核对](../../../../shensheng-patent-qa/references/component-occurrences.md)执行指代扫描及人工复核。名称字典没有命中时也要检查代词。未核定的指代候选不得按零异常放行。
+
 交付前再跑：
 
 ```bash
